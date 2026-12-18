@@ -1,0 +1,14 @@
+# Rahasia proyek — jangan pernah di-commit (README: Catatan keamanan)
+config.js
+.vercel/
+node_modules/
+dist/
+*.local.html
+.env
+.env.*
+!.env.example
+*.log
+/cadangan/
+*.sql
+*.sqlite
+

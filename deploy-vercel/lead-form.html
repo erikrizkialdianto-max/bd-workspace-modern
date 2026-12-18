@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ILG Products — Lead Capture</title>
+<style>
+  :root{--navy:#184274;--navy2:#0E2C50;--orange:#EB7E22;--ink:#1A2634;--muted:#62707E;--line:#E3E8EF;--bg:#F7F9FC;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
+  a{color:inherit}
+  header{background:var(--navy);color:#fff;padding:0 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;min-height:64px}
+  .brand{font-weight:700;font-size:18px;letter-spacing:.3px}
+  .brand small{display:block;font-weight:400;font-size:10px;opacity:.75;letter-spacing:.1em;text-transform:uppercase}
+  nav{display:flex;gap:18px;flex-wrap:wrap}
+  nav a{color:#fff;text-decoration:none;font-size:13px;padding:8px 0;border-bottom:2px solid transparent}
+  nav a:hover{border-color:var(--orange)}
+  .hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:56px 22px;text-align:center}
+  .hero h1{margin:0;font-size:clamp(26px,5vw,42px);letter-spacing:-1px}
+  .hero p{margin:14px auto 24px;max-width:620px;opacity:.85;font-size:15px}
+  .btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;border:0;cursor:pointer;font-size:14px}
+  .btn:hover{filter:brightness(.95)}
+  .wrap{max-width:1100px;margin:0 auto;padding:34px 20px}
+  .section-title{font-size:21px;margin:0 0 6px}
+  .section-sub{color:var(--muted);margin:0 0 22px;font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(20,40,70,.05)}
+  .card .thumb{height:140px;background:linear-gradient(135deg,#dfe8f2,#c9d8e8);display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--navy)}
+  .card .body{padding:16px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card .cat{font-size:11px;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .card p{color:var(--muted);font-size:13px;margin:8px 0 14px}
+  .harga{font-weight:700;color:var(--navy)}
+  .badge{display:inline-block;background:#EAF3EC;color:#1F7A55;font-size:11px;padding:3px 9px;border-radius:99px;margin-left:6px}
+  .card button{width:100%;background:var(--navy);color:#fff;border:0;padding:10px;border-radius:8px;cursor:pointer;font-weight:600}
+  .card button:hover{background:var(--navy2)}
+  .form-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;max-width:580px;margin:0 auto}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600}
+  input,select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px;font:inherit;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:2px solid #EAF3EC;border-color:var(--navy)}
+  textarea{resize:vertical;min-height:80px}
+  .full{grid-column:1/-1}
+  .form-panel .btn{width:100%;margin-top:16px;background:var(--navy)}
+  .success{display:none;background:#EAF3EC;color:#1F7A55;padding:14px;border-radius:8px;margin-top:14px;font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+  th{background:var(--navy);color:#fff;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+  footer{background:var(--navy2);color:#fff;padding:24px;text-align:center;font-size:12px;margin-top:40px}
+  .wa-link{color:var(--navy);font-weight:700;text-decoration:none;border-bottom:1px dashed var(--navy)}
+  .wa-link:hover{color:var(--orange);border-color:var(--orange)}
+  .sync-status{margin-top:10px;font-size:12px;color:var(--muted)}
+  .sync-status.ok{color:#1F7A55;font-weight:700}
+  .sync-status.wait{color:#D97706;font-weight:700}
+  .sync-status.err{color:#DC2626;font-weight:700}
+  @media(max-width:600px){
+    header{padding:10px 14px}
+    nav{gap:10px;width:100%;overflow-x:auto;padding-bottom:4px}
+    nav a{white-space:nowrap;font-size:12.5px;padding:6px 2px}
+    .form-grid{grid-template-columns:1fr}
+    .hero{padding:36px 16px}
+    .hero .btn{width:100%;text-align:center}
+    .wrap{padding:22px 14px}
+    .form-panel{padding:16px}
+    input,select,textarea{font-size:16px;min-height:44px}
+    .card button,.form-panel .btn{min-height:42px}
+    table{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+    th,td{padding:9px 8px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ILG <span style="color:var(--orange)">Distributor</span><small>Bahan Bangunan Jawa Timur</small></div>
+  <nav>
+    <a href="#produk">Produk</a>
+    <a href="#form">Form Prospek</a>
+    <a href="#prospek">Data Prospek</a>
+    <a href="index.html">BD Workspace ↗</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Material Bangunan Berkualitas untuk Proyek Anda</h1>
+  <p>Distributor terpercaya di Surabaya, Malang, dan Kediri. Cat, kawat, paku, PVC board, dan selang — tersedia untuk toko &amp; kontraktor.</p>
+  <a href="#form" class="btn">Minta Penawaran</a>
+</section>
+
+<div class="wrap">
+  <h2 class="section-title" id="produk">Katalog Produk</h2>
+  <p class="section-sub">Klik tombol untuk minta penawaran — langsung masuk ke form prospek &amp; terhubung ke Google Sheet.</p>
+  <div class="grid" id="katalog"></div>
+
+  <h2 class="section-title" id="form" style="margin-top:44px">Form Penangkap Prospek</h2>
+  <p class="section-sub">Setiap submit tersimpan otomatis dan disinkronkan ke tab <b>Prospek</b> pada Google Spreadsheet Anda.</p>
+  <form class="form-panel" id="leadForm">
+    <div class="form-grid">
+      <div><label>Nama Toko / Perusahaan</label><input id="l_nama" required placeholder="Contoh: Toko Sejahtera"></div>
+      <div><label>Nama PIC</label><input id="l_pic" required placeholder="Nama kontak"></div>
+      <div><label>Area</label><select id="l_area"><option>Surabaya</option><option>Malang</option><option>Kediri</option></select></div>
+      <div><label>No. WhatsApp</label><input id="l_wa" required placeholder="0812-xxxx-xxxx"></div>
+      <div class="full"><label>Produk yang diminati</label><select id="l_produk"></select></div>
+      <div class="full"><label>Catatan / Kebutuhan</label><textarea id="l_catatan" placeholder="Contoh: butuh 50 pail cat tembok untuk proyek renovasi"></textarea></div>
+    </div>
+    <button type="submit" class="btn">Kirim Permintaan</button>
+    <div id="syncStatus" class="sync-status">Siap mengirim prospek ke Google Sheet.</div>
+    <div class="success" id="successMsg">✅ Terima kasih! Prospek tersimpan. Tim ILG akan menghubungi Anda via WhatsApp.</div>
+  </form>
+
+  <h2 class="section-title" id="prospek" style="margin-top:44px">Data Prospek Masuk</h2>
+  <p class="section-sub">Terhubung langsung ke tab <b>Prospek</b> di Google Sheet Anda.</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+    <input id="leadSearch" type="search" placeholder="Cari toko, PIC, area, produk, atau WA..." data-act-input="leadSearchInput" style="max-width:300px;padding:8px 11px;font-size:13px">
+    <div id="leadPager" style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)"></div>
+  </div>
+  <table><thead><tr><th>Waktu</th><th>Toko</th><th>PIC</th><th>Area</th><th>Produk</th><th>WA</th><th>Aksi</th></tr></thead><tbody id="leadTable"></tbody></table>
+  <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" class="btn" style="background:var(--navy)" data-act="exportLeads">⬇ Export Prospek CSV</button>
+    <button type="button" class="btn" style="background:var(--navy)" data-act="pullProspekFromSheet">🔄 Tarik Prospek dari Sheet</button>
+    <button type="button" class="btn" style="background:#B23B3B" data-act="deduplicateLeads" data-arg="true">🧹 Bersihkan Duplikat</button>
+  </p>
+</div>
+
+<footer>ILG Distributor — Lead Capture Form terintegrasi dengan BD Workspace &amp; Google Sheets.</footer>
+
+<script src="config.js"></script>
+<script type="module" src="./src/lead-main.js"></script>
+</body>
+</html>
