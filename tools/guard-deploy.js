@@ -32,7 +32,9 @@ const files = [
   'src/utils.js',
   'src/views/panduan.js'
 ];
-const rahasia = /1JUM4s1uYBcb6J6faNsv8cxlbdstIebIqVFB8Kv7-jkw|AKfycbw2zyKtbFDhV1g2mBmCRiJxe8V6o5KZ3V|BDWS-ILG-2026-KUNCI-SINKRON/;
+// Pola generik (tanpa nilai rahasia asli tertulis di repo):
+// deployment ID Apps Script, URL spreadsheet Google, dan token berpola BDWS-.
+const rahasia = /AKfycbw[0-9A-Za-z_-]{10,}|script\.google\.com\/macros\/s\/(?!URL_ANDA|\.\.\.)[0-9A-Za-z_-]{10,}|docs\.google\.com\/spreadsheets\/d\/[0-9A-Za-z_-]{20,}|BDWS-[A-Z0-9-]+/;
 for (const f of files) {
   const p = join(deploy, f);
   if (!existsSync(p)) { errors.push(`File deploy hilang: ${f}`); continue; }
