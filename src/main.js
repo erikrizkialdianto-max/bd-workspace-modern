@@ -7,7 +7,7 @@
 import { esc, rp, today, newId, formatTanggal, normalizeWA, titleCase, hitungKas, hitungBEP, hitungSelisihTOP, angkaDari, toast, setSyncStatus, setRenderer, toDriveWebpThumb, parseVoiceText } from './utils.js';
 import { tr, setLang, getLang, captureOriginals, applyStaticI18n, applyViewI18n } from './i18n.js';
 import { DB, TABLE_STATE, save, loadLocal, seed, confirmResetLocal, integrateLeads, tangkapDraft, pulihkanDraft, bersihkanDraft, setPageRendered, getPageRendered, getSopProdukId, setSopProdukId, setTablePage, setTableSearch, checklistSOPRows, kriteriaList, areas, catatSopProgressUp } from './store.js';
-import { getConfig, openConnModal, closeConnModal, saveConnConfig, syncFromGoogleSheet, pushToGoogleSheet, pushSingleRow, kirimHapus, retryTab, retrySyncSemua, prosesFotoKunjungan, ambilFoto, getPendingSync, postSheet } from './api.js';
+import { getConfig, openConnModal, closeConnModal, saveConnConfig, syncFromGoogleSheet, pushToGoogleSheet, pushSingleRow, kirimHapus, retryTab, retrySyncSemua, prosesFotoKunjungan, ambilFoto, getPendingSync, postSheet, syncKpiDariCakrahr } from './api.js';
 import { viewDashboard } from './views/dashboard.js';
 import { viewKunjungan } from './views/kunjungan.js';
 import { viewToko } from './views/toko.js';
@@ -558,7 +558,7 @@ const ACT = {
   hapusVisit, hapusToko, hapusTukang, hapusProduk, hapusSalesKit, hapusMonitor,
   salinPromptEvaluasi, setTablePage, toast, nav, lihatFotoModal, tutupFotoModal,
   retryTab, retrySyncSemua, cobaLagiTab: retryTab,
-  syncFromGoogleSheet, pushToGoogleSheet, openConnModal, closeConnModal, saveConnConfig,
+  syncFromGoogleSheet, pushToGoogleSheet, openConnModal, closeConnModal, saveConnConfig, syncKpiDariCakrahr,
   exportCSV, seed, confirmResetLocal, toggleVoice, parseVoice, addVisit, addToko, addTukang,
   addProduk, simpanTracking, catatKeputusan, seedSalesKitSemua, salinPromptSalesKit,
   simpanSalesKit, simpanSOPKeSheet, hitungLikuidasi, tambahMonitor

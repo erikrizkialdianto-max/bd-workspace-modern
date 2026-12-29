@@ -594,6 +594,33 @@ export function prosesFotoKunjungan(input){
   return fotoKunjunganPromise;
 }
 
+/* Sync KPI CakraHR: server BD menarik payload terbaru langsung dari
+ * CakraHR (GET /api/kpi-payload) lalu menulisnya ke tab KPI_CakraHR di
+ * Sheet (POST /api/kpi-refresh). Baris yang kembali menggantikan baris
+ * periode yang sama di DB lokal. */
+export async function syncKpiDariCakrahr(){
+  setSyncStatus('Menarik KPI terbaru dari CakraHR…', 'wait');
+  try{
+    const res = await fetch('/api/kpi-refresh', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const j = await res.json().catch(() => null);
+    if(!res.ok || !j || !j.ok) throw new Error((j && j.error) || ('HTTP ' + res.status));
+    const rows = Array.isArray(j.rows) ? j.rows : [];
+    const lama = (DB.kpiCakrahr || []).filter(r => r.periode !== j.periode);
+    DB.kpiCakrahr = lama.concat(rows);
+    save();
+    setSyncStatus(`KPI CakraHR ${j.periode} tersinkron: ${rows.length} karyawan ditulis ke Sheet.`);
+    toast(`KPI CakraHR tersinkron — ${rows.length} karyawan periode ${j.periode}`);
+    render();
+  }catch(e){
+    setSyncStatus('Sync KPI CakraHR gagal.', 'error');
+    toast('Sync KPI gagal: ' + ((e && e.message) || e));
+  }
+}
+
 /** Tunggu foto terakhir selesai dikompres, lalu ambil & kosongkan buffernya. */
 export async function ambilFoto(){
   await fotoKunjunganPromise;
