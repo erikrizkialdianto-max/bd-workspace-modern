@@ -21,7 +21,8 @@ export function viewKpiCakrahr(){
 
   if(!rows.length){
     return `<div class="panel"><h2>KPI CakraHR</h2>
-      <div class="desc">Belum ada data KPI dari aplikasi HR. Data masuk otomatis setelah sync dari CakraHR (<code>kpi:sync</code>) ke endpoint <code>/api/kpi-sync</code>, lalu klik “Sync dari Google Sheet”.</div>
+      <div class="desc">Belum ada data KPI dari aplikasi HR. Tarik data terbaru langsung dari CakraHR dengan tombol di bawah — server BD menulisnya ke tab <code>KPI_CakraHR</code> di Google Sheet, lalu halaman ini ter-update.</div>
+      <button type="button" class="btn primary" data-act="syncKpiDariCakrahr">Sync KPI dari CakraHR</button>
       <div class="empty">Belum ada data KPI.</div></div>`;
   }
 
@@ -32,8 +33,9 @@ export function viewKpiCakrahr(){
   const maxSkor = Math.max(1, ...rowsPeriode.map(r => Number(r.skorFinal) || 0));
   const sumber = [...new Set(rows.map(r => r.sumber).filter(Boolean))].join(', ');
 
-  return `<div class="panel"><h2>KPI CakraHR — Periode ${esc(periodeTerbaru)}</h2>
-    <div class="desc">KPI bulanan karyawan dari aplikasi HR lain${sumber ? ' (sumber: ' + esc(sumber) + ')' : ''} — ${rows.length} baris di semua periode.</div>
+  return `<div class="panel"><h2>KPI CakraHR - Periode ${esc(periodeTerbaru)}</h2>
+    <div class="desc">KPI bulanan karyawan dari aplikasi HR lain${sumber ? ' (sumber: ' + esc(sumber) + ')' : ''} - ${rows.length} baris di semua periode.</div>
+    <button type="button" class="btn primary" data-act="syncKpiDariCakrahr">Sync KPI dari CakraHR</button>
     <div class="grid">
       <div class="kpi good"><div class="label">Karyawan periode ini</div><div class="val">${rowsPeriode.length}</div><div class="sub">${esc(periodeTerbaru)}</div></div>
       <div class="kpi good"><div class="label">Rata-rata KPI harian</div><div class="val">${avgKpi}</div><div class="sub">skala 0–100</div></div>
