@@ -40,7 +40,8 @@ export function viewKpiCakrahr(){
       <div class="kpi good"><div class="label">Karyawan periode ini</div><div class="val">${rowsPeriode.length}</div><div class="sub">${esc(periodeTerbaru)}</div></div>
       <div class="kpi good"><div class="label">Rata-rata KPI harian</div><div class="val">${avgKpi}</div><div class="sub">skala 0–100</div></div>
       <div class="kpi"><div class="label">Rata-rata skor final</div><div class="val">${avgSkor}</div><div class="sub">penilaian atasan</div></div>
-      <div class="kpi"><div class="label">Total hari dinas luar</div><div class="val">${rowsPeriode.reduce((a, r) => a + (Number(r.hariDinasLuar) || 0), 0)}</div><div class="sub">disetujui</div></div>
+      <div class="kpi"><div class="label">Total hari dinas luar</div><div class="val">${rowsPeriode.reduce((a, r) => a + (Number(r.hariDinasLuar) || 0), 0)}</div><div class="sub">hanya yang sudah disetujui</div></div>
+      <div class="kpi warn"><div class="label">Status Pending</div><div class="val">${rowsPeriode.filter(r => r.statusApproval === 'pending').length}</div><div class="sub">karyawan menunggu approval</div></div>
     </div>
   </div>
   <div class="panel"><h2>Ranking Karyawan — ${esc(periodeTerbaru)}</h2>
